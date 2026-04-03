@@ -1,19 +1,18 @@
-# Mandarin Chinese TTS One-Click Script
+# Multi-Model TTS One-Click Script
 
 This folder contains a one-click `zsh` script that:
 
-- prompts you for Mandarin Chinese text in Terminal
-- accepts Traditional Chinese or Simplified Chinese
-- uses the Hugging Face open-source model `myshell-ai/MeloTTS-Chinese`
-- generates speech
-- encodes the output as AAC `.m4a`
+- lets you choose from 3 TTS models
+- prompts you for text in Terminal (examples, manual input, or file)
+- generates speech and encodes the output as AAC `.m4a`
 
-Important:
+## Models
 
-- example input: `你好呀，我是趙祺的個人助理，小愛。`
-- the script now targets Mandarin Chinese speech, not Taiwanese Hokkien
-- the setup should use Python 3.11 because the official MeloTTS dependency stack is not stable on Python 3.12
-- first run downloads the model from Hugging Face
+| # | Model | Backend | Apple Silicon | Languages |
+|---|-------|---------|---------------|-----------|
+| 1 | MeloTTS-Chinese | PyTorch (MPS) | MPS acceleration | Mandarin Chinese |
+| 2 | Kokoro 82M | MLX-Audio (Metal) | Native MLX | Chinese + English |
+| 3 | Qwen3-TTS 0.6B | MLX-Audio (Metal) | Native MLX | Chinese + English |
 
 ## Run
 
@@ -25,6 +24,16 @@ chmod +x taigi_tts_oneclick.zsh
 
 ## Notes
 
-- first run downloads the model from Hugging Face
+- first run downloads models from Hugging Face and installs dependencies
 - output files are written to `output/`
-- the model license on Hugging Face is `CC-BY-NC-4.0`
+- requires Python 3.11 (MeloTTS dependency constraint)
+- requires `ffmpeg` or macOS `afconvert` for AAC encoding
+- MeloTTS uses PyTorch MPS on Apple Silicon (falls back to CPU if unavailable)
+- Kokoro and Qwen3-TTS run natively on Apple Silicon via MLX
+- Kokoro and Qwen3-TTS auto-detect Chinese vs English text and select the appropriate voice
+
+## Licenses
+
+- MeloTTS: MIT
+- Kokoro: Apache 2.0
+- Qwen3-TTS: Apache 2.0

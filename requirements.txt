@@ -1,1 +1,8 @@
-git+https://github.com/myshell-ai/MeloTTS.git
+# MeloTTS is installed separately with --no-deps (see taigi_tts_oneclick.zsh)
+mlx-audio
+misaki[zh]==0.8.1
+soundfile
+spacy
+num2words
+phonemizer
+espeakng_loader>=0.1.3
