@@ -42,7 +42,8 @@ export PYTORCH_ENABLE_MPS_FALLBACK="1"
 if ! "$PYTHON_BIN" -c "from melo.api import TTS" >/dev/null 2>&1 \
    || ! "$PYTHON_BIN" -c "import mlx_audio" >/dev/null 2>&1 \
    || ! "$PYTHON_BIN" -c "import soundfile" >/dev/null 2>&1 \
-   || ! "$PYTHON_BIN" -c "import spacy" >/dev/null 2>&1; then
+   || ! "$PYTHON_BIN" -c "import spacy" >/dev/null 2>&1 \
+   || ! "$PYTHON_BIN" -c "import mistral_common" >/dev/null 2>&1; then
   echo "Installing dependencies (this may take a few minutes on first run)..."
   
   # Install main requirements
@@ -67,7 +68,7 @@ fi
 
 echo
 echo "Multi-Model TTS -> AAC"
-echo "Models: MeloTTS (MPS) | Kokoro 82M (MLX) | Qwen3-TTS 0.6B (MLX)"
+echo "Models: MeloTTS (MPS) | Kokoro 82M (MLX) | Qwen3-TTS 0.6B (MLX) | Qwen3-TTS 1.7B CV (MLX) | Voxtral 4B (MLX)"
 echo "First run may take longer because models will be downloaded from Hugging Face."
 echo
 

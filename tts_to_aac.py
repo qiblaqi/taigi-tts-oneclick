@@ -29,9 +29,19 @@ MODELS = {
         "backend": "kokoro",
     },
     "3": {
-        "name": "Qwen3-TTS-0.6B",
-        "desc": "Qwen3-TTS 0.6B (MLX-Audio, Metal) — Chinese + English",
+        "name": "Qwen3-TTS-0.6B-Base",
+        "desc": "Qwen3-TTS 0.6B Base (MLX-Audio, Metal) — Chinese + English",
         "backend": "qwen3tts",
+    },
+    "4": {
+        "name": "Qwen3-TTS-1.7B-CustomVoice",
+        "desc": "Qwen3-TTS 1.7B CustomVoice (MLX-Audio, Metal) — Chinese + English",
+        "backend": "qwen3tts_cv",
+    },
+    "5": {
+        "name": "Voxtral-4B-TTS",
+        "desc": "Voxtral 4B TTS (MLX-Audio, Metal) — Multilingual (no Chinese)",
+        "backend": "voxtral",
     },
 }
 
@@ -41,20 +51,55 @@ VOICES = {
         "ZH": {"name": "Mandarin (Female)", "desc": "Standard Chinese female voice ⭐", "gender": "female"},
     },
     "2": {  # Kokoro - Chinese + English
-        # Chinese voices
+        # Chinese voices (zf = zh-female, zm = zh-male)
         "zf_xiaobei": {"name": "Chinese - Xiaobei", "desc": "Chinese female voice ⭐", "gender": "female"},
-        "zh_yunxi": {"name": "Chinese - Yunxi", "desc": "Chinese male voice"},
-        "zh_yunxia": {"name": "Chinese - Yunxia", "desc": "Chinese female voice ⭐", "gender": "female"},
-        # English voices  
-        "af_heart": {"name": "English - Heart", "desc": "English female voice ⭐", "gender": "female"},
-        "af_kennedy": {"name": "English - Kennedy", "desc": "English female voice ⭐", "gender": "female"},
-        "am_adriana": {"name": "English - Adriana", "desc": "English female voice ⭐", "gender": "female"},
-        "am_michael": {"name": "English - Michael", "desc": "English male voice"},
-        "ef_daniel": {"name": "English - Daniel", "desc": "English male voice"},
-        "ef_sarah": {"name": "English - Sarah", "desc": "English female voice ⭐", "gender": "female"},
+        "zf_xiaoni": {"name": "Chinese - Xiaoni", "desc": "Chinese female voice ⭐", "gender": "female"},
+        "zf_xiaoxiao": {"name": "Chinese - Xiaoxiao", "desc": "Chinese female voice ⭐", "gender": "female"},
+        "zf_xiaoyi": {"name": "Chinese - Xiaoyi", "desc": "Chinese female voice ⭐", "gender": "female"},
+        "zm_yunxi": {"name": "Chinese - Yunxi", "desc": "Chinese male voice"},
+        "zm_yunxia": {"name": "Chinese - Yunxia", "desc": "Chinese male voice"},
+        "zm_yunjian": {"name": "Chinese - Yunjian", "desc": "Chinese male voice"},
+        "zm_yunyang": {"name": "Chinese - Yunyang", "desc": "Chinese male voice"},
+        # English voices (af = en-female, am = en-male)
+        "af_heart": {"name": "English - Heart", "desc": "American female voice ⭐", "gender": "female"},
+        "af_bella": {"name": "English - Bella", "desc": "American female voice ⭐", "gender": "female"},
+        "af_nicole": {"name": "English - Nicole", "desc": "American female voice ⭐", "gender": "female"},
+        "af_sarah": {"name": "English - Sarah", "desc": "American female voice ⭐", "gender": "female"},
+        "am_michael": {"name": "English - Michael", "desc": "American male voice"},
+        "am_adam": {"name": "English - Adam", "desc": "American male voice"},
+        "bf_emma": {"name": "English - Emma", "desc": "British female voice ⭐", "gender": "female"},
+        "bm_george": {"name": "English - George", "desc": "British male voice"},
     },
-    "3": {  # Qwen3-TTS - Chinese + English
-        "Chelsie": {"name": "Chelsie", "desc": "Bilingual female voice ⭐", "gender": "female"},
+    "3": {  # Qwen3-TTS Base - single default voice (speaker param unused by base model)
+        "default": {"name": "Default", "desc": "Bilingual voice (Chinese + English)", "gender": "female"},
+    },
+    "4": {  # Qwen3-TTS CustomVoice - named speakers
+        "serena": {"name": "Serena", "desc": "Bilingual female voice ⭐", "gender": "female"},
+        "vivian": {"name": "Vivian", "desc": "Bilingual female voice ⭐", "gender": "female"},
+        "ono_anna": {"name": "Ono Anna", "desc": "Bilingual female voice ⭐", "gender": "female"},
+        "sohee": {"name": "Sohee", "desc": "Bilingual female voice ⭐", "gender": "female"},
+        "ryan": {"name": "Ryan", "desc": "Bilingual male voice"},
+        "aiden": {"name": "Aiden", "desc": "Bilingual male voice"},
+        "eric": {"name": "Eric", "desc": "Bilingual male voice"},
+        "dylan": {"name": "Dylan", "desc": "Bilingual male voice"},
+        "uncle_fu": {"name": "Uncle Fu", "desc": "Bilingual male voice"},
+    },
+    "5": {  # Voxtral - multilingual (no Chinese)
+        "casual_female": {"name": "Casual Female", "desc": "Casual English female ⭐", "gender": "female"},
+        "casual_male": {"name": "Casual Male", "desc": "Casual English male"},
+        "neutral_female": {"name": "Neutral Female", "desc": "Neutral English female ⭐", "gender": "female"},
+        "neutral_male": {"name": "Neutral Male", "desc": "Neutral English male"},
+        "cheerful_female": {"name": "Cheerful Female", "desc": "Cheerful English female ⭐", "gender": "female"},
+        "fr_female": {"name": "French Female", "desc": "French female ⭐", "gender": "female"},
+        "fr_male": {"name": "French Male", "desc": "French male"},
+        "de_female": {"name": "German Female", "desc": "German female ⭐", "gender": "female"},
+        "de_male": {"name": "German Male", "desc": "German male"},
+        "es_female": {"name": "Spanish Female", "desc": "Spanish female ⭐", "gender": "female"},
+        "es_male": {"name": "Spanish Male", "desc": "Spanish male"},
+        "it_female": {"name": "Italian Female", "desc": "Italian female ⭐", "gender": "female"},
+        "it_male": {"name": "Italian Male", "desc": "Italian male"},
+        "pt_female": {"name": "Portuguese Female", "desc": "Portuguese female ⭐", "gender": "female"},
+        "pt_male": {"name": "Portuguese Male", "desc": "Portuguese male"},
     },
 }
 
@@ -207,11 +252,37 @@ def encode_with_ffmpeg(wav_path: Path, out_path: Path) -> None:
     )
 
 
+def _resample_wav_if_needed(wav_path: Path) -> Path:
+    """Resample WAV to 44100 Hz if needed (afconvert AAC requires standard rates)."""
+    import soundfile as sf
+    import numpy as np
+
+    data, sr = sf.read(str(wav_path))
+    if sr in (44100, 48000):
+        return wav_path
+
+    new_len = int(len(data) * 44100 / sr)
+    indices = np.linspace(0, len(data) - 1, new_len)
+    if data.ndim == 1:
+        resampled = np.interp(indices, np.arange(len(data)), data)
+    else:
+        resampled = np.column_stack(
+            [np.interp(indices, np.arange(len(data)), data[:, c]) for c in range(data.shape[1])]
+        )
+
+    resampled_path = wav_path.with_stem(wav_path.stem + "_44100")
+    sf.write(str(resampled_path), resampled, 44100)
+    return resampled_path
+
+
 def encode_with_afconvert(wav_path: Path, out_path: Path) -> None:
+    src = _resample_wav_if_needed(wav_path)
     subprocess.run(
-        ["afconvert", "-f", "m4af", "-d", "aac", "-b", "96000", str(wav_path), str(out_path)],
+        ["afconvert", "-f", "m4af", "-d", "aac", "-b", "96000", str(src), str(out_path)],
         check=True,
     )
+    if src != wav_path:
+        src.unlink(missing_ok=True)
 
 
 def encode_aac(wav_path: Path, out_path: Path) -> None:
@@ -258,8 +329,8 @@ def select_voice(model_key: str, text: str) -> str:
     # Filter voices based on text language for Kokoro (model 2)
     if model_key == "2":
         # Separate Chinese and English voices
-        chinese_voices = {k: v for k, v in voices.items() if k.startswith(('z', 'zh'))}
-        english_voices = {k: v for k, v in voices.items() if k.startswith(('a', 'e'))}
+        chinese_voices = {k: v for k, v in voices.items() if k.startswith(('zf', 'zm'))}
+        english_voices = {k: v for k, v in voices.items() if k.startswith(('af', 'am', 'bf', 'bm', 'ef', 'em'))}
         
         if contains_han_characters(text):
             available_voices = chinese_voices
@@ -272,7 +343,13 @@ def select_voice(model_key: str, text: str) -> str:
     
     if not available_voices:
         return None
-    
+
+    # Auto-select if only one voice available
+    if len(available_voices) == 1:
+        voice_key, voice_info = next(iter(available_voices.items()))
+        print(f"\nVoice: {voice_info['name']} ({voice_info['desc']})\n")
+        return voice_key
+
     # Show voice selection menu
     print("\n" + "=" * 50)
     print("Select voice:")
@@ -334,13 +411,12 @@ def run_melotts(text: str, speed: float, voice: str) -> Path:
 
     print("Loading MeloTTS model...")
     model = TTS(language="ZH", device=device)
-    speaker_ids = model.hps.data.spk2id
+    speaker_ids = dict(model.hps.data.spk2id)
 
     timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
     wav_path = OUTPUT_DIR / f"melotts_{timestamp}.wav"
 
     print("Synthesizing speech...")
-    # Use the selected voice (speaker_id), default to "ZH" if not found
     speaker_id = speaker_ids.get(voice, speaker_ids["ZH"])
     model.tts_to_file(text, speaker_id, str(wav_path), speed=speed)
     return wav_path
@@ -350,6 +426,27 @@ def run_melotts(text: str, speed: float, voice: str) -> Path:
 # Backend: Kokoro via mlx-audio (MLX / Metal)
 # ---------------------------------------------------------------------------
 
+def _patch_kokoro_zh_g2p(pipeline):
+    """Work around mlx-audio bug where ZHG2P returns nested tuple ((ps, None), None)
+    but KokoroPipeline.__call__ only unwraps one level, passing a tuple instead of
+    a phoneme string to infer()."""
+    original_g2p = pipeline.g2p
+
+    class _WrappedG2P:
+        def __init__(self, inner):
+            self._inner = inner
+
+        def __call__(self, text):
+            result = self._inner(text)
+            if isinstance(result, tuple) and isinstance(result[0], tuple):
+                return result[0][0]
+            if isinstance(result, tuple):
+                return result[0]
+            return result
+
+    pipeline.g2p = _WrappedG2P(original_g2p)
+
+
 def run_kokoro(text: str, speed: float, voice: str) -> Path:
     import soundfile as sf
     from mlx_audio.tts.utils import load_model
@@ -357,10 +454,17 @@ def run_kokoro(text: str, speed: float, voice: str) -> Path:
     print("Loading Kokoro model (MLX)...")
     model = load_model("mlx-community/Kokoro-82M-bf16")
 
-    if voice.startswith(('z', 'zh')):
+    if voice.startswith(('z', 'zm', 'zf')):
         lang_code = "z"
+    elif voice.startswith(('b', 'bf', 'bm')):
+        lang_code = "b"
     else:
         lang_code = "a"
+
+    # Patch the Chinese pipeline to fix nested-tuple g2p bug
+    if lang_code == "z":
+        pipeline = model._get_pipeline(lang_code)
+        _patch_kokoro_zh_g2p(pipeline)
 
     print(f"Using voice: {voice} (lang_code: {lang_code})")
 
@@ -400,17 +504,18 @@ def run_qwen3tts(text: str, speed: float, voice: str) -> Path:
     model = load_model("mlx-community/Qwen3-TTS-12Hz-0.6B-Base-bf16")
 
     if contains_han_characters(text):
-        lang_code = "zh"
+        lang_code = "chinese"
     else:
-        lang_code = "en"
+        lang_code = "english"
 
-    print(f"Using voice: {voice}, Language: {lang_code}")
+    print(f"Language: {lang_code}")
 
     print("Synthesizing speech...")
     audio_chunks = []
     sample_rate = 24000
 
-    for result in model.generate(text=text, voice=voice, speed=speed, lang_code=lang_code):
+    # Base model ignores voice/speaker param — pass None
+    for result in model.generate(text=text, voice=None, speed=speed, lang_code=lang_code):
         if result.audio is not None:
             audio_chunks.append(result.audio)
         if hasattr(result, "sample_rate") and result.sample_rate:
@@ -432,6 +537,87 @@ def run_qwen3tts(text: str, speed: float, voice: str) -> Path:
 
 
 # ---------------------------------------------------------------------------
+# Backend: Qwen3-TTS CustomVoice via mlx-audio (MLX / Metal)
+# ---------------------------------------------------------------------------
+
+def run_qwen3tts_cv(text: str, speed: float, voice: str) -> Path:
+    import soundfile as sf
+    from mlx_audio.tts.utils import load_model
+
+    print("Loading Qwen3-TTS 1.7B CustomVoice model (MLX)...")
+    model = load_model("mlx-community/Qwen3-TTS-12Hz-1.7B-CustomVoice-8bit")
+
+    if contains_han_characters(text):
+        lang_code = "chinese"
+    else:
+        lang_code = "english"
+
+    print(f"Using voice: {voice}, Language: {lang_code}")
+
+    print("Synthesizing speech...")
+    audio_chunks = []
+    sample_rate = 24000
+
+    for result in model.generate(text=text, voice=voice, speed=speed, lang_code=lang_code):
+        if result.audio is not None:
+            audio_chunks.append(result.audio)
+        if hasattr(result, "sample_rate") and result.sample_rate:
+            sample_rate = result.sample_rate
+
+    if not audio_chunks:
+        raise RuntimeError("Qwen3-TTS CustomVoice returned no audio.")
+
+    import mlx.core as mx
+    import numpy as np
+
+    combined = mx.concatenate(audio_chunks) if len(audio_chunks) > 1 else audio_chunks[0]
+    audio_np = np.array(combined, dtype=np.float32) if isinstance(combined, mx.array) else np.asarray(combined, dtype=np.float32)
+
+    timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
+    wav_path = OUTPUT_DIR / f"qwen3tts_cv_{timestamp}.wav"
+    sf.write(str(wav_path), audio_np, sample_rate)
+    return wav_path
+
+
+# ---------------------------------------------------------------------------
+# Backend: Voxtral 4B TTS via mlx-audio (MLX / Metal)
+# ---------------------------------------------------------------------------
+
+def run_voxtral(text: str, speed: float, voice: str) -> Path:
+    import soundfile as sf
+    from mlx_audio.tts.utils import load_model
+
+    print("Loading Voxtral 4B TTS model (MLX)...")
+    model = load_model("mlx-community/Voxtral-4B-TTS-2603-mlx-4bit")
+
+    print(f"Using voice: {voice}")
+
+    print("Synthesizing speech...")
+    audio_chunks = []
+    sample_rate = 24000
+
+    for result in model.generate(text=text, voice=voice):
+        if result.audio is not None:
+            audio_chunks.append(result.audio)
+        if hasattr(result, "sample_rate") and result.sample_rate:
+            sample_rate = result.sample_rate
+
+    if not audio_chunks:
+        raise RuntimeError("Voxtral returned no audio.")
+
+    import mlx.core as mx
+    import numpy as np
+
+    combined = mx.concatenate(audio_chunks) if len(audio_chunks) > 1 else audio_chunks[0]
+    audio_np = np.array(combined, dtype=np.float32) if isinstance(combined, mx.array) else np.asarray(combined, dtype=np.float32)
+
+    timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
+    wav_path = OUTPUT_DIR / f"voxtral_{timestamp}.wav"
+    sf.write(str(wav_path), audio_np, sample_rate)
+    return wav_path
+
+
+# ---------------------------------------------------------------------------
 # Dispatch
 # ---------------------------------------------------------------------------
 
@@ -439,6 +625,8 @@ BACKENDS = {
     "melotts": run_melotts,
     "kokoro": run_kokoro,
     "qwen3tts": run_qwen3tts,
+    "qwen3tts_cv": run_qwen3tts_cv,
+    "voxtral": run_voxtral,
 }
 
 
@@ -455,13 +643,14 @@ def main() -> int:
         print(f"  {key}. {info['desc']}")
     print("-" * 50)
 
+    model_keys = "/".join(MODELS.keys())
     while True:
-        model_key = input("Select model (1/2/3): ").strip()
+        model_key = input(f"Select model ({model_keys}): ").strip()
         if model_key in MODELS:
             model_info = MODELS[model_key]
             print(f"\nModel: {model_info['name']}\n")
             break
-        print("Enter 1, 2, or 3")
+        print(f"Enter {model_keys}")
 
     # Step 2: Read and normalize text (needed for language detection)
     text = normalize_text(read_text())
