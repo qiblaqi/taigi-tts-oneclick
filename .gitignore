@@ -7,3 +7,4 @@ output/
 # debug files
 *debug*
 *.wav
+tests/test_report_multi_model_tts_pipeline.md
