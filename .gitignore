@@ -3,3 +3,7 @@ __pycache__/
 output/
 .DS_Store
 *.pyc
+
+# debug files
+*debug*
+*.wav
